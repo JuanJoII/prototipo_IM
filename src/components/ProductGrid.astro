@@ -1,0 +1,97 @@
+---
+import ProductCard from './ProductCard.astro';
+
+const products = [
+  { title: "Jarrón de Cerámica Muisca", price: "50.000 COP", image: "/products/Jarron_Principal.webp", slug: "jarron-muisca" },
+  { title: "Sombrero Vueltiao", price: "20.000 COP", image: "/products/SV_Principal.webp", slug: "sombrero-vueltiao" },
+  { title: "Tunjo de Oro Muisca", price: "150.000 COP", image: "/products/Tunjo_Principal.webp", slug: "tunjo-oro" },
+  { title: "Barniz de Pasto (Bombonera)", price: "35.000 COP", image: "/products/BP_principal.webp", slug: "bombonera-pasto" },
+  { title: "Catedral Emita Cali (Artesania)", price: "15.000 COP", image: "/products/CEC_principal.webp", slug: "catedral-emita" },
+  { title: "Artesania Orgullo Colombiano", price: "80.000 COP", image: "/products/OC_principal.webp", slug: "orgullo-colombiano" },
+  { title: "Manta Indigena Tradicional", price: "40.000 COP", image: "/products/Manta_Principal.webp", slug: "manta-ind" },
+  { title: "Escudo Indigena", price: "250.000 COP", image: "/products/ESC_Principal.webp", slug: "escudo-indigena" }
+];
+---
+
+<div class="flex min-h-screen">
+  <!-- Sidebar de filtros -->
+  <aside class="w-64 border-r border-neutral-800 p-6 hidden lg:block" style="background-color: #1a1108;">
+    <h2 class="text-lg font-bold mb-6">Categorías</h2>
+    <ul class="space-y-3 mb-8">
+      <li><a href="#" class="text-gray-400 hover:text-orange-500 transition">Cerámica</a></li>
+      <li><a href="#" class="text-gray-400 hover:text-orange-500 transition">Textiles</a></li>
+      <li><a href="#" class="text-gray-400 hover:text-orange-500 transition">Joyería</a></li>
+      <li><a href="#" class="text-gray-400 hover:text-orange-500 transition">Madera</a></li>
+      <li><a href="#" class="text-gray-400 hover:text-orange-500 transition">Cestería</a></li>
+    </ul>
+
+    <h3 class="text-lg font-bold mb-4">Rango de Precios</h3>
+    <div class="space-y-2 mb-8">
+      <div class="flex items-center gap-2">
+        <span class="text-sm text-gray-400">10k COP</span>
+        <input type="range" min="0" max="500" class="flex-1 accent-orange-500" />
+        <span class="text-sm text-gray-400">500k+ COP</span>
+      </div>
+    </div>
+
+    <h3 class="text-lg font-bold mb-4">Material</h3>
+    <ul class="space-y-2">
+      <li class="flex items-center gap-2">
+        <input type="checkbox" class="w-4 h-4 accent-orange-500" />
+        <label class="text-gray-400 text-sm">Cerámica</label>
+      </li>
+      <li class="flex items-center gap-2">
+        <input type="checkbox" class="w-4 h-4 accent-orange-500" />
+        <label class="text-gray-400 text-sm">Lana</label>
+      </li>
+      <li class="flex items-center gap-2">
+        <input type="checkbox" class="w-4 h-4 accent-orange-500" />
+        <label class="text-gray-400 text-sm">Plata</label>
+      </li>
+      <li class="flex items-center gap-2">
+        <input type="checkbox" class="w-4 h-4 accent-orange-500" />
+        <label class="text-gray-400 text-sm">Madera de Olivo</label>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Contenido principal -->
+  <main class="flex-1 p-6 lg:p-8">
+    <!-- Header con ordenar -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
+      <h1 class="text-3xl md:text-4xl font-bold">Nuestra Colección</h1>
+      <div class="flex items-center gap-2 mt-4 md:mt-0">
+        <span class="text-sm text-gray-400">Ordenar por:</span>
+        <select class="text-white px-4 py-2 rounded-lg border border-neutral-700 focus:border-orange-500 focus:outline-none text-sm" style="background-color: #1a1108;">
+          <option>Popularidad</option>
+          <option>Precio: bajo a alto</option>
+          <option>Precio: alto a bajo</option>
+          <option>Más recientes</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Grid de productos -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      {products.map(product => (
+        <ProductCard {...product} />
+      ))}
+    </div>
+
+    <!-- Paginación -->
+    <div class="flex justify-center items-center mt-12 gap-2">
+      <button class="w-8 h-8 rounded flex items-center justify-center text-gray-400 hover:text-white">
+        ←
+      </button>
+      <button class="w-8 h-8 rounded bg-orange-500 text-white font-bold">1</button>
+      <button class="w-8 h-8 rounded text-white font-bold" style="background-color: #1a1108;">2</button>
+      <button class="w-8 h-8 rounded text-gray-400 hover:text-white" style="background-color: #1a1108;">3</button>
+      <span class="text-gray-400">...</span>
+      <button class="w-8 h-8 rounded text-gray-400 hover:text-white" style="background-color: #1a1108;">9</button>
+      <button class="w-8 h-8 rounded text-gray-400 hover:text-white" style="background-color: #1a1108;">10</button>
+      <button class="w-8 h-8 rounded flex items-center justify-center text-gray-400 hover:text-white">
+        →
+      </button>
+    </div>
+  </main>
+</div>
